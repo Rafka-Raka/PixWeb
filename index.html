@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Cafe - Kopi & Cerita 8-Bit</title>
+    <!-- Pixel Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* --- PIXEL ART THEME VARIABLES --- */
+        :root {
+            --pixel-bg: #1a1c23;
+            --pixel-card: #252836;
+            --pixel-yellow: #f8b800;
+            --pixel-orange: #e06000;
+            --pixel-green: #00e060;
+            --pixel-red: #e03030;
+            --pixel-text: #f0f0f0;
+            --pixel-muted: #8a8f9e;
+            --pixel-border: #43495d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            image-rendering: pixelated;
+        }
+
+        body {
+            background-color: var(--pixel-bg);
+            color: var(--pixel-text);
+            line-height: 1.4;
+            padding-bottom: 120px;
+        }
+
+        h1, h2, h3, .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        /* Pixelated Border Box Style */
+        .pixel-box {
+            background-color: var(--pixel-card);
+            border: 4px solid var(--pixel-text);
+            box-shadow: 
+                -4px 0 0 0 var(--pixel-bg),
+                4px 0 0 0 var(--pixel-bg),
+                0 -4px 0 0 var(--pixel-bg),
+                0 4px 0 0 var(--pixel-bg),
+                inset -4px -4px 0 0 #121318,
+                inset 4px 4px 0 0 #3a3f52;
+            position: relative;
+        }
+
+        .pixel-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.85rem;
+            background-color: var(--pixel-yellow);
+            color: #000;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            box-shadow: 
+                inset -3px -3px 0 0 #b88800,
+                inset 3px 3px 0 0 #fff;
+            text-transform: uppercase;
+            transition: transform 0.1s;
+        }
+
+        .pixel-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                inset -1px -1px 0 0 #b88800,
+                inset 1px 1px 0 0 #fff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: #0f1015;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--pixel-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--pixel-yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--pixel-text);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--pixel-yellow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15,16,21,0.85), rgba(26,28,35,1)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200') center/cover no-repeat;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--pixel-border);
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            color: var(--pixel-yellow);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #000;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #d0d0d0;
+        }
+
+        /* --- MENU SECTION --- */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--pixel-yellow);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            color: var(--pixel-green);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 4px;
+            background-color: var(--pixel-border);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .menu-img-wrapper {
+            width: 100%;
+            height: 180px;
+            background-color: #000;
+            border: 2px solid var(--pixel-border);
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .badge-pixel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--pixel-red);
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            padding: 4px 8px;
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        .menu-title {
+            font-size: 1.1rem;
+            color: var(--pixel-yellow);
+            margin-bottom: 8px;
+        }
+
+        .menu-price {
+            font-size: 1.4rem;
+            color: var(--pixel-green);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .menu-desc {
+            font-size: 1.1rem;
+            color: var(--pixel-muted);
+            margin-bottom: 20px;
+        }
+
+        /* --- STICKY CART BAR --- */
+        .cart-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: #0f1015;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 4px solid var(--pixel-yellow);
+            z-index: 99;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .cart-bar.show {
+            transform: translateY(0);
+        }
+
+        .cart-info {
+            font-size: 1.4rem;
+            color: var(--pixel-text);
+        }
+
+        .btn-wa {
+            background-color: var(--pixel-green);
+            color: #000;
+            box-shadow: 
+                inset -3px -3px 0 0 #009940,
+                inset 3px 3px 0 0 #fff;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 101;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 520px;
+            padding: 30px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed var(--pixel-border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            color: var(--pixel-red);
+            font-size: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--pixel-border);
+            padding-bottom: 10px;
+        }
+
+        .qty-btn {
+            background: var(--pixel-border);
+            color: #fff;
+            border: none;
+            padding: 2px 8px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .pixel-input, .pixel-textarea {
+            width: 100%;
+            background-color: #121318;
+            color: var(--pixel-text);
+            border: 2px solid var(--pixel-border);
+            padding: 10px;
+            margin: 8px 0 16px;
+            font-size: 1.2rem;
+        }
+
+        .pixel-input:focus, .pixel-textarea:focus {
+            outline: none;
+            border-color: var(--pixel-yellow);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.2rem; }
+            header { flex-direction: column; gap: 10px; text-align: center; }
+            nav a { margin: 0 10px; }
+            .cart-bar { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo pixel-font">☕ PIXEL CAFE</div>
+        <nav>
+            <a href="#menu">MENU</a>
+            <a href="#kontak">KONTAK</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="pixel-font">LEVEL UP CAFE</h1>
+        <p>Gamer & Kopi Lovers! Nikmati racikan minuman 8-bit dan hidangan lezat untuk menemani harimu.</p>
+        <a href="#menu"><button class="pixel-btn">LIHAT MENU</button></a>
+    </section>
+
+    <main class="container" id="menu">
+        <h2 class="section-title pixel-font">SELECT YOUR MENU</h2>
+
+        <!-- Kategori Minuman -->
+        <h3 class="category-title pixel-font">☕ MANA DRINKS</h3>
+        <div class="menu-grid">
+
+            <div class="pixel-box menu-item">
+                <span class="badge-pixel">POPULAR</span>
+                <div class="menu-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=500" alt="Espresso">
+                </div>
+                <div>
+                    <div class="menu-title pixel-font">Espresso Potion</div>
+                    <div class="menu-price">Rp 18.000</div>
+                    <div class="menu-desc">Kopi hitam pekat pembakar semangat. Boost stamina +50!</div>
+                </div>
+                <button class="pixel-btn" onclick="addToCart('Espresso Potion', 18000)">+ TAMBAH</button>
+            </div>
+
+            <div class="pixel-box menu-item">
+                <span class="badge-pixel">HOT</span>
+                <div class="menu-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=500" alt="Kopi Susu">
+                </div>
+                <div>
+                    <div class="menu-title pixel-font">Aren Latte 8-Bit</div>
+                    <div class="menu-price">Rp 22.000</div>
+                    <div class="menu-desc">Espresso, susu segar, dan gula aren manis seimbang.</div>
+                </div>
+                <button class="pixel-btn" onclick="addToCart('Aren Latte 8-Bit', 22000)">+ TAMBAH</button>
+            </div>
+
+            <div class="pixel-box menu-item">
+                <div class="menu-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=500" alt="Matcha">
+                </div>
+                <div>
+                    <div class="menu-title pixel-font">Matcha Heal</div>
+                    <div class="menu-price">Rp 25.000</div>
+                    <div class="menu-desc">Matcha hijau murni dipadukan dengan susu kental creamy.</div>
+                </div>
+                <button class="pixel-btn" onclick="addToCart('Matcha Heal', 25000)">+ TAMBAH</button>
+            </div>
+
+        </div>
+
+        <!-- Kategori Makanan -->
+        <h3 class="category-title pixel-font">🥐 HP FOODS</h3>
+        <div class="menu-grid">
+
+            <div class="pixel-box menu-item">
+                <div class="menu-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500" alt="Croissant">
+                </div>
+                <div>
+                    <div class="menu-title pixel-font">Pixel Croissant</div>
+                    <div class="menu-price">Rp 20.000</div>
+                    <div class="menu-desc">Roti berlapis renyah dengan aroma mentega menggugah selera.</div>
+                </div>
+                <button class="pixel-btn" onclick="addToCart('Pixel Croissant', 20000)">+ TAMBAH</button>
+            </div>
+
+            <div class="pixel-box menu-item">
+                <span class="badge-pixel">CHEF PICK</span>
+                <div class="menu-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" alt="Burger">
+                </div>
+                <div>
+                    <div class="menu-title pixel-font">Boss Burger</div>
+                    <div class="menu-price">Rp 35.000</div>
+                    <div class="menu-desc">Burger daging sapi tebal dengan keju lumer & kentang goreng.</div>
+                </div>
+                <button class="pixel-btn" onclick="addToCart('Boss Burger', 35000)">+ TAMBAH</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STICKY CART BAR -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            🛒 <span id="cart-count">0</span> ITEM | TOTAL: <strong style="color:var(--pixel-yellow);">Rp <span id="cart-total">0</span></strong>
+        </div>
+        <button class="pixel-btn btn-wa" onclick="openModal()">PESAN VIA WHATSAPP 📲</button>
+    </div>
+
+    <!-- MODAL CHECKOUT -->
+    <div class="modal" id="cartModal">
+        <div class="pixel-box modal-content">
+            <div class="modal-header">
+                <h3 class="pixel-font" style="color: var(--pixel-yellow); font-size: 1rem;">DETAIL PESANAN</h3>
+                <span class="close-btn pixel-font" onclick="closeModal()">X</span>
+            </div>
+
+            <div id="cart-items-container"></div>
+
+            <hr style="border:1px dashed var(--pixel-border); margin: 15px 0;">
+
+            <label class="pixel-font" style="font-size:0.75rem;">NAMA PLAYER:</label>
+            <input type="text" id="cust-name" class="pixel-input" placeholder="Masukkan nama..." required>
+
+            <label class="pixel-font" style="font-size:0.75rem;">NO. MEJA / LOKASI:</label>
+            <input type="text" id="cust-table" class="pixel-input" placeholder="Contoh: Meja 04" required>
+
+            <label class="pixel-font" style="font-size:0.75rem;">CATATAN KHUSUS:</label>
+            <textarea id="cust-notes" class="pixel-textarea" rows="2" placeholder="Kurangi gula, ice dipisah..."></textarea>
+
+            <button class="pixel-btn btn-wa" style="width: 100%; margin-top: 10px;" onclick="sendToWhatsApp()">
+                KIRIM PESANAN (WA)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "6288223313651";
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateQty(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCartUI();
+            renderModalItems();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-count').innerText = totalItems;
+            document.getElementById('cart-total').innerText = totalPrice.toLocaleString('id-ID');
+
+            const cartBar = document.getElementById('cartBar');
+            if (totalItems > 0) {
+                cartBar.classList.add('show');
+            } else {
+                cartBar.classList.remove('show');
+            }
+        }
+
+        function renderModalItems() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:var(--pixel-muted); padding:15px;">Keranjang kosong!</p>';
+                closeModal();
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `
+                    <div>
+                        <strong class="pixel-font" style="font-size:0.8rem; color:var(--pixel-yellow);">${item.name}</strong><br>
+                        <span>Rp ${item.price.toLocaleString('id-ID')}</span>
+                    </div>
+                    <div>
+                        <button class="qty-btn" onclick="updateQty('${item.name}', -1)">-</button>
+                        <span class="pixel-font" style="margin: 0 8px; font-size:0.8rem;">${item.qty}</span>
+                        <button class="qty-btn" onclick="updateQty('${item.name}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+        }
+
+        function openModal() {
+            renderModalItems();
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('cust-name').value.trim();
+            const table = document.getElementById('cust-table').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+
+            if (!name || !table) {
+                alert("Isi nama dan nomor meja/lokasi kamu!");
+                return;
+            }
+
+            let text = `🎮 *[NEW ORDER - PIXEL CAFE]*
+
+`;
+            text += `👤 *Player:* ${name}
+`;
+            text += `📍 *Meja/Lokasi:* ${table}
+`;
+            if(notes) text += `📝 *Catatan:* _${notes}_
+`;
+            text += `
+📋 *ITEMS ORDERED:*
+`;
+
+            let totalPrice = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                totalPrice += subtotal;
+                text += `• ${item.name} x${item.qty} = Rp ${subtotal.toLocaleString('id-ID')}
+`;
+            });
+
+            text += `
+💰 *TOTAL GOLD:* *Rp ${totalPrice.toLocaleString('id-ID')}*
+
+`;
+            text += `Mohon segera diproses, terima kasih! ☕`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
